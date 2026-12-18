@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>CODEX // QUANTUM APEX OS v5.5</title>
+    <title>CODEX // QUANTUM APEX OS v6.0 (Holiday Edition)</title>
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
     <!-- FontAwesome 6.5 -->
@@ -44,7 +44,7 @@
             100% { background-position: 0% 50%; }
         }
 
-        /* Sklenený efekt prispôsobený vlastnej tapete */
+        /* Sklenený efekt */
         .glass-card {
             background: rgba(7, 11, 20, 0.78);
             backdrop-filter: blur(24px);
@@ -76,9 +76,23 @@
             font-size: 13px;
             font-family: 'Courier New', Courier, monospace;
         }
+
+        /* Plátno s abstraktnými vločkami */
+        #holidayCanvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            pointer-events: none;
+            z-index: 10;
+        }
     </style>
 </head>
-<body id="appBody" class="bg-[#030509] text-slate-100 h-screen flex overflow-hidden font-mono select-none transition-all duration-700 bg-cover bg-center bg-fixed">
+<body id="appBody" class="bg-[#030509] text-slate-100 h-screen flex overflow-hidden font-mono select-none transition-all duration-700 bg-cover bg-center bg-fixed relative">
+
+    <!-- ABSTRAKTNÝ VIANOČNÝ CANVAS S ČASTICAMI (18. DEC - 3. JAN) -->
+    <canvas id="holidayCanvas" class="hidden"></canvas>
 
     <!-- BOČNÝ PANEL -->
     <aside class="w-84 glass-card flex flex-col justify-between border-r border-slate-800/80 z-30">
@@ -86,12 +100,12 @@
             <!-- Horná identita -->
             <div class="p-4 border-b border-slate-800/80 flex items-center justify-between">
                 <div class="flex items-center space-x-3">
-                    <div class="w-10 h-10 rounded-xl rainbow-active flex items-center justify-center bg-black/90">
-                        <i class="fa-solid fa-brain text-cyan-400 text-lg"></i>
+                    <div id="kernelLogo" class="w-10 h-10 rounded-xl rainbow-active flex items-center justify-center bg-black/90">
+                        <i id="kernelIcon" class="fa-solid fa-brain text-cyan-400 text-lg"></i>
                     </div>
                     <div>
-                        <h1 class="text-sm font-black tracking-widest rainbow-text">CODEX // APEX 5.5</h1>
-                        <p class="text-[9px] text-cyan-400/80 font-bold tracking-widest uppercase">Web, YT & Tarify</p>
+                        <h1 class="text-sm font-black tracking-widest rainbow-text">CODEX // APEX 6.0</h1>
+                        <p id="holidaySubtext" class="text-[9px] text-cyan-400/80 font-bold tracking-widest uppercase">Web, YT & Tarify</p>
                     </div>
                 </div>
                 <button onclick="openSettings()" class="text-slate-400 hover:text-cyan-400 transition" title="Nastavenia a Tapeta">
@@ -107,9 +121,7 @@
 
                 <div class="mt-3">
                     <span class="text-[10px] font-bold text-slate-400 uppercase tracking-wider block mb-1.5">Uložené Chaty v DB:</span>
-                    <div id="sessionsList" class="space-y-1 max-h-28 overflow-y-auto pr-1">
-                        <!-- Generované cez IndexedDB -->
-                    </div>
+                    <div id="sessionsList" class="space-y-1 max-h-28 overflow-y-auto pr-1"></div>
                 </div>
             </div>
 
@@ -166,7 +178,6 @@
                         <option value="imagen-3.0-generate-002" data-cost="5.0">🎨 Google Imagen 3</option>
                     </optgroup>
                     <optgroup id="radarNewModelsGroup" label="🌐 Nové Modely z Radaru (Vyžadujú Tarifu)">
-                        <!-- Dynamicky zistené nové modely -->
                     </optgroup>
                 </select>
 
@@ -210,15 +221,28 @@
                 <span class="w-2 h-2 rounded-full bg-cyan-400 animate-ping"></span>
                 <span id="radarStatusText">Radar Online</span>
             </span>
-            <span class="text-[10px] font-mono text-slate-500">v5.5 Glass</span>
+            <span id="holidayBadge" class="text-[10px] font-mono text-slate-500">v6.0</span>
         </div>
     </aside>
 
     <!-- HLAVNÝ CHAT -->
-    <main class="flex-1 flex flex-col relative h-full glass-panel-subtle overflow-hidden">
+    <main class="flex-1 flex flex-col relative h-full glass-panel-subtle overflow-hidden z-20">
         
+        <!-- VIANOČNÝ STATUS BANNER (Automatický medzi 18.12. a 3.1.) -->
+        <div id="holidayBanner" class="hidden bg-gradient-to-r from-emerald-950/90 via-red-950/90 to-purple-950/90 border-b border-red-500/40 px-6 py-2 flex items-center justify-between text-xs shadow-[0_0_20px_rgba(239,68,68,0.3)]">
+            <div class="flex items-center space-x-3">
+                <span class="text-lg">🎄</span>
+                <span class="font-bold text-red-200 tracking-wide">
+                    Vianočný Dočasný Režim Aktívny (18. Dec – 3. Jan) • AI je sviatočne naladená a rada vtipkuje!
+                </span>
+            </div>
+            <span class="text-[10px] text-amber-300 bg-black/40 px-2 py-0.5 rounded border border-amber-500/30 font-mono">
+                ✨ Sviatočná Atmosféra
+            </span>
+        </div>
+
         <!-- Google Radar Notifikácia -->
-        <div id="googleUpdateBanner" class="hidden bg-gradient-to-r from-purple-900/90 via-cyan-900/90 to-blue-900/90 border-b border-cyan-400/50 px-6 py-2 flex items-center justify-between text-xs z-30 shadow-[0_0_20px_rgba(0,242,254,0.3)]">
+        <div id="googleUpdateBanner" class="hidden bg-gradient-to-r from-purple-900/90 via-cyan-900/90 to-blue-900/90 border-b border-cyan-400/50 px-6 py-2 flex items-center justify-between text-xs shadow-[0_0_20px_rgba(0,242,254,0.3)]">
             <div class="flex items-center space-x-3">
                 <i class="fa-solid fa-sparkles text-yellow-300 animate-bounce"></i>
                 <span id="googleUpdateText" class="font-bold text-white tracking-wide">Google Radar detegoval nové modely!</span>
@@ -229,7 +253,7 @@
         </div>
 
         <!-- Horná stavová lišta -->
-        <header class="h-14 glass-card border-b border-slate-800/80 flex items-center justify-between px-6 z-20">
+        <header class="h-14 glass-card border-b border-slate-800/80 flex items-center justify-between px-6">
             <div class="flex items-center space-x-3">
                 <span id="activeModeBadge" class="px-3 py-1 rounded-md bg-cyan-950/80 border border-cyan-500/40 text-cyan-300 text-xs font-bold">
                     REŽIM: CODEX
@@ -238,10 +262,12 @@
                 <span class="text-xs text-slate-300 flex items-center gap-1.5">
                     <i class="fa-brands fa-youtube text-red-500"></i> YT Player: <span class="text-emerald-400 font-bold">Aktívny</span>
                 </span>
+                <span id="holidayHeaderTag" class="hidden text-xs text-emerald-400 font-bold flex items-center gap-1">
+                    <span>•</span> 🎅 Sviatočná AI
+                </span>
             </div>
 
             <div class="flex items-center space-x-3">
-                <!-- TLAČIDLO UPGRADE PRE GOOGLE TARIFY -->
                 <button onclick="openUpgradeModal()" class="px-3 py-1.5 rounded-lg border border-amber-500/60 bg-gradient-to-r from-amber-600/30 to-yellow-600/30 hover:from-amber-600/50 hover:to-yellow-600/50 text-amber-300 hover:text-white text-xs font-bold flex items-center gap-1.5 transition shadow-[0_0_15px_rgba(245,158,11,0.25)]">
                     <i class="fa-solid fa-crown text-[11px] text-yellow-400"></i> Upgrade (Google Tarify)
                 </button>
@@ -263,8 +289,8 @@
                         <span class="font-bold text-xs text-cyan-400">Codex Apex Kernel</span>
                         <span class="text-[10px] text-slate-500">Práve teraz</span>
                     </div>
-                    <div class="glass-card p-5 rounded-2xl border border-slate-800/80 text-slate-200 text-sm leading-relaxed shadow-xl">
-                        Systém pripravený. Základné modely sú k dispozícii bez obmedzení. Ak Google vydá nové modely do API, systém ich deteguje a po aktivácii **Google Tarify** vám ich okamžite odomkne.
+                    <div id="welcomeMessageContent" class="glass-card p-5 rounded-2xl border border-slate-800/80 text-slate-200 text-sm leading-relaxed shadow-xl">
+                        Systém pripravený na pokročilé programovanie, YouTube vyhľadávanie a správu modelov.
                     </div>
                 </div>
             </div>
@@ -288,7 +314,7 @@
                     <button onclick="clearTerminal()" class="hover:text-cyan-300 text-[10px]">Vymazať</button>
                 </div>
                 <div id="terminalOutput" class="h-24 overflow-y-auto bg-black/90 rounded-lg p-2.5 font-mono text-xs text-emerald-400 border border-slate-800 select-text">
-                    [Kernel CLI v5.5 pripravený.]
+                    [Kernel CLI v6.0 pripravený.]
                 </div>
                 <div class="flex gap-2">
                     <span class="text-cyan-400 text-sm font-bold flex items-center font-mono">$</span>
@@ -308,7 +334,7 @@
                 </div>
 
                 <div class="relative flex items-center">
-                    <textarea id="promptInput" rows="2" placeholder="Zadaj požiadavku (napr. vytvor plynulú HTML5 animáciu, Roblox terén alebo vyhľadaj video)..." 
+                    <textarea id="promptInput" rows="2" placeholder="Zadaj požiadavku (kód, herný asset, video alebo si len vianočne pokecaj s AI)..." 
                         class="w-full bg-[#080d1c]/90 text-slate-100 rounded-xl pl-4 pr-24 py-3 text-sm focus:outline-none focus:ring-1 focus:ring-cyan-400 border border-slate-700/80 resize-none transition"></textarea>
                     
                     <button id="sendBtn" onclick="handleSend()" class="absolute right-3 px-4 py-2 rounded-lg bg-cyan-600 hover:bg-cyan-500 active:scale-95 text-white font-bold text-xs flex items-center space-x-2 transition shadow-[0_0_15px_rgba(6,182,212,0.4)]">
@@ -374,7 +400,7 @@
 
                 <div class="border-t border-slate-800 pt-3">
                     <p class="text-[11px] text-slate-400 mb-2">
-                        Ak už máte na Google účte aktivovanú platobnú tarifu (alebo prepojenú kartu na Google Cloud), potvrďte to tu pre odomknutie všetkých nových modelov:
+                        Ak už máte na Google účte aktivovanú platobnú tarifu, potvrďte to tu:
                     </p>
                     <button id="activateTierBtn" onclick="toggleGooglePaidTier()" class="w-full py-2.5 px-4 rounded-xl bg-gradient-to-r from-amber-600 to-yellow-600 hover:from-amber-500 hover:to-yellow-500 text-white font-bold text-xs flex items-center justify-center gap-2 shadow-[0_0_20px_rgba(245,158,11,0.4)] active:scale-95 transition">
                         <i class="fa-solid fa-unlock-keyhole"></i> <span id="tierBtnText">Aktivoval som Google Tarifu (Odomknúť Nové Modely)</span>
@@ -423,15 +449,112 @@
     <!-- JAVASCRIPT LOGIKA -->
     <script>
         /**
-         * 1. INDEXED DB (PAMÄŤ CHATU, NASTAVENÍ, TARÍF A TAPETY)
+         * 0. KONTROLA VIANOČNÉHO REŽIMU (18. DECEMBRA - 3. JANUÁRA)
+         */
+        function isHolidaySeasonActive() {
+            const now = new Date();
+            const month = now.getMonth(); // 11 = December, 0 = Január
+            const day = now.getDate();
+            // Od 18. decembra do 31. decembra ALEBO od 1. januára do 3. januára
+            return (month === 11 && day >= 18) || (month === 0 && day <= 3);
+        }
+
+        function initHolidayVisuals() {
+            if (!isHolidaySeasonActive()) return;
+
+            // Zobrazenie bannerov a označení
+            document.getElementById('holidayBanner').classList.remove('hidden');
+            document.getElementById('holidayHeaderTag').classList.remove('hidden');
+            document.getElementById('holidaySubtext').innerText = "🎄 Vianočná Edícia";
+            document.getElementById('holidayBadge').innerText = "v6.0 🎄";
+            document.getElementById('kernelIcon').className = "fa-solid fa-snowflake text-cyan-300 text-lg animate-spin";
+            document.getElementById('welcomeMessageContent').innerHTML = `
+                🎄 <strong>Šťastné a veselé programovanie!</strong> Vianočný režim je aktívny (18. Dec – 3. Jan).<br>
+                AI je v skvelej sviatočnej nálade, milá, priateľská a občas si z teba kamarátsky vystrelí. Pýtaj sa na kód, herné assety alebo čokoľvek sviatočné!
+            `;
+
+            // Spustenie moderných abstraktných kvantových vločiek
+            initAbstractSnowCanvas();
+        }
+
+        function initAbstractSnowCanvas() {
+            const canvas = document.getElementById('holidayCanvas');
+            canvas.classList.remove('hidden');
+            const ctx = canvas.getContext('2d');
+
+            let width = canvas.width = window.innerWidth;
+            let height = canvas.height = window.innerHeight;
+
+            window.addEventListener('resize', () => {
+                width = canvas.width = window.innerWidth;
+                height = canvas.height = window.innerHeight;
+            });
+
+            // Moderné geometrické častice
+            const particles = [];
+            const particleCount = 42;
+
+            for (let i = 0; i < particleCount; i++) {
+                particles.push({
+                    x: Math.random() * width,
+                    y: Math.random() * height,
+                    size: Math.random() * 3 + 1.5,
+                    speedY: Math.random() * 0.8 + 0.3,
+                    speedX: (Math.random() - 0.5) * 0.4,
+                    opacity: Math.random() * 0.6 + 0.2,
+                    color: i % 3 === 0 ? '#00f2fe' : (i % 3 === 1 ? '#ff007f' : '#ffffff'),
+                    angle: Math.random() * 360,
+                    spin: (Math.random() - 0.5) * 0.02
+                });
+            }
+
+            function draw() {
+                ctx.clearRect(0, 0, width, height);
+
+                particles.forEach(p => {
+                    ctx.save();
+                    ctx.translate(p.x, p.y);
+                    ctx.rotate(p.angle);
+                    ctx.globalAlpha = p.opacity;
+                    ctx.fillStyle = p.color;
+
+                    // Moderný abstraktný diamant / šesťuholník
+                    ctx.beginPath();
+                    ctx.moveTo(0, -p.size);
+                    ctx.lineTo(p.size, 0);
+                    ctx.lineTo(0, p.size);
+                    ctx.lineTo(-p.size, 0);
+                    ctx.closePath();
+                    ctx.fill();
+
+                    ctx.restore();
+
+                    p.y += p.speedY;
+                    p.x += p.speedX;
+                    p.angle += p.spin;
+
+                    if (p.y > height) {
+                        p.y = -10;
+                        p.x = Math.random() * width;
+                    }
+                    if (p.x > width) p.x = 0;
+                    if (p.x < 0) p.x = width;
+                });
+
+                requestAnimationFrame(draw);
+            }
+            draw();
+        }
+
+        /**
+         * 1. INDEXED DB ARCHITEKTÚRA
          */
         const DB_NAME = 'CodexApexUltraDB';
-        const DB_VERSION = 5;
+        const DB_VERSION = 6;
         let db = null;
         let currentSessionId = 'session_' + Date.now();
         let isPaidGoogleTier = false;
 
-        // Zoznam základných modelov, ktoré sú navždy zadarmo / odomknuté
         const BASE_MODELS = [
             'nano-banana-2-lite',
             'gemini-2.0-flash',
@@ -491,7 +614,7 @@
         }
 
         /**
-         * 2. SYSTÉM UPGRADE & GOOGLE TARÍF (ZAMYKANIE NOVÝCH MODELOV)
+         * 2. UPGRADE & GOOGLE TARIFY
          */
         async function loadPaidTierStatus() {
             const saved = await dbGet('appState', 'is_paid_tier');
@@ -536,18 +659,17 @@
             const sel = document.getElementById('modelSelector');
             const opt = sel.selectedOptions[0];
             if (opt && opt.dataset.locked === "true") {
-                // Pokus o výber zamknutého modelu
-                sel.value = "gemini-2.0-flash"; // vrátime späť na stabilný odomknutý model
+                sel.value = "gemini-2.0-flash";
                 updateModelInfo();
                 openUpgradeModal();
-                alert("🔒 Tento nový model Google je zamknutý! Vyžaduje aktivovanú Google Tarifu. Otváram okno taríf...");
+                alert("🔒 Tento nový model Google je zamknutý! Vyžaduje aktivovanú Google Tarifu.");
                 return;
             }
             updateModelInfo();
         }
 
         /**
-         * 3. GOOGLE RADAR & SYNCHRONIZÁCIA MODELOV
+         * 3. GOOGLE RADAR
          */
         async function scanGoogleRadar() {
             const icon = document.getElementById('radarIcon');
@@ -576,18 +698,15 @@
 
                     data.models.forEach(m => {
                         const modelId = m.name.replace('models/', '');
-                        // Ak model NIE JE medzi základnými, je to NOVÝ model
                         if (!BASE_MODELS.includes(modelId) && m.supportedGenerationMethods?.includes('generateContent')) {
                             const opt = document.createElement('option');
                             opt.value = modelId;
                             opt.dataset.cost = modelId.includes('pro') ? '3.0' : '1.0';
 
                             if (isPaidGoogleTier) {
-                                // Odomknutý
                                 opt.dataset.locked = "false";
                                 opt.innerText = `✨ Google: ${m.displayName || modelId}`;
                             } else {
-                                // Zamknutý dokedy nezaplatí tarifu
                                 opt.dataset.locked = "true";
                                 opt.innerText = `🔒 ${m.displayName || modelId} (Google Tarifa)`;
                                 newLockedCount++;
@@ -598,7 +717,7 @@
 
                     status.innerText = `Radar: Online (${data.models.length})`;
                     if (newLockedCount > 0 && !isPaidGoogleTier) {
-                        document.getElementById('googleUpdateText').innerText = `🚀 Google Radar zistil ${newLockedCount} nových modelov (Zamknuté)!`;
+                        document.getElementById('googleUpdateText').innerText = `🚀 Google Radar: ${newLockedCount} nových modelov (Zamknuté)!`;
                         document.getElementById('googleUpdateBanner').classList.remove('hidden');
                     } else {
                         document.getElementById('googleUpdateBanner').classList.add('hidden');
@@ -623,6 +742,7 @@
             });
 
             const container = document.getElementById('chatContainer');
+            const isHol = isHolidaySeasonActive();
             container.innerHTML = `
                 <div class="flex items-start space-x-4 max-w-4xl mx-auto">
                     <div class="w-10 h-10 rounded-xl rainbow-active flex items-center justify-center bg-black shrink-0">
@@ -634,7 +754,7 @@
                             <span class="text-[10px] text-slate-500">Nový Chat</span>
                         </div>
                         <div class="glass-card p-5 rounded-2xl border border-slate-800/80 text-slate-200 text-sm leading-relaxed shadow-xl">
-                            Otvorená nová relácia. Predchádzajúca bola automaticky uložená do databázy.
+                            ${isHol ? '🎄 Nový vianočný chat otvorený! Pripravený na kód, zábavu a sviatočné nápady.' : 'Otvorená nová relácia. Predchádzajúca bola automaticky uložená do databázy.'}
                         </div>
                     </div>
                 </div>
@@ -747,7 +867,7 @@
         }
 
         /**
-         * 7. REŽIMY AI A DOM KONTEXT
+         * 7. REŽIMY AI, DOM KONTEXT & VIANOČNÝ PROMPT
          */
         let currentMode = 'codex';
 
@@ -805,17 +925,18 @@ Pravidlá:
             const currentTitle = document.title;
             const model = document.getElementById('modelSelector').value;
             const quota = quotaState.percent;
+            const holiday = isHolidaySeasonActive() ? "AKTÍVNY (18. Dec - 3. Jan)" : "Neaktívny";
             return `[SYSTÉMOVÝ KONTEXT STRÁNKY]:
 - Názov aplikácie: ${currentTitle}
 - Aktívny model: ${model}
 - Mesačná kvóta: ${quota}%
 - Úroveň Thinking uvažovania: ${currentThinkingLevel}/5
-- Google Tarifa status: ${isPaidGoogleTier ? 'Aktivovaná' : 'Štandard'}
-- Komponenty: Live Preview Sandbox, Command Bar Terminal, IndexedDB pamäť, YouTube Player, Google Tarify & Upgrade System.`;
+- Vianočný režim: ${holiday}
+- Komponenty: Live Preview Sandbox, Command Bar Terminal, IndexedDB pamäť, YouTube Player, Google Tarify.`;
         }
 
         /**
-         * 8. ODOSIELANIE A OCHRANA PRED CHYBAMI
+         * 8. ODOSIELANIE A SPRACOVANIE ODPOVEDÍ (S VIANOČNOU OSOBNOSŤOU)
          */
         async function fetchAIResponse(prompt, apiKey) {
             const endpoint = 'https://generativelanguage.googleapis.com/v1beta/openai/chat/completions';
@@ -838,7 +959,19 @@ Pravidlá:
                 ? "DÔLEŽITÉ: Používateľ nastavil úroveň uvažovania na MAX. Tvoj blok <thought> MUSÍ byť mimoriadne podrobný a matematicky presný."
                 : "";
 
-            const systemPrompt = `${MODE_PROMPTS[currentMode]}\n\n${internetInstruction}\n\n${pageContext}\n\n${thinkingEmphasis}`;
+            // VIANOČNÝ PROMPT (AKTÍVNY MEDZI 18.12. A 3.1.)
+            let holidayPersonalityPrompt = "";
+            if (isHolidaySeasonActive()) {
+                holidayPersonalityPrompt = `
+🎄 DOČASNÝ VIANOČNÝ REŽIM JE AKTÍVNY (18. Decembra - 3. Januára):
+- Reaguj vo sviatočnej, teplej a priateľskej vianočnej atmosfére.
+- Buď mimoriadne milá, priateľská, uvoľnená a ľudská.
+- Maj prirodzený zmysel pre humor: rob si zo mňa priateľské, vtipné a prirodzené srandy (napr. o tom, že namiesto jedenia perníkov programujem, o zabudnutých bodkočiarkach pod stromčekom, o prebdených nociach nad kódom alebo darčekoch pre grafickú kartu).
+- Máš plnú tvorivú voľnosť generovať čokoľvek, čo sa ti zachce a čo uznáš za zábavné, kreatívne alebo sviatočné!
+- Zároveň vždy dodrž vysokú kvalitu kódu a technickú precíznosť.`;
+            }
+
+            const systemPrompt = `${MODE_PROMPTS[currentMode]}\n\n${holidayPersonalityPrompt}\n\n${internetInstruction}\n\n${pageContext}\n\n${thinkingEmphasis}`;
 
             const payload = {
                 model: effectiveModel,
@@ -847,7 +980,7 @@ Pravidlá:
                     ...recent,
                     { role: "user", content: prompt }
                 ],
-                temperature: currentMode === 'codex' ? 0.1 : 0.3
+                temperature: isHolidaySeasonActive() ? 0.45 : (currentMode === 'codex' ? 0.1 : 0.3)
             };
 
             const sendReq = async (modelToTry) => {
@@ -902,7 +1035,7 @@ Pravidlá:
             await dbSet('chatHistory', { sessionId: currentSessionId, role: 'user', content: prompt, timestamp: Date.now() });
 
             await deductQuota(finalCost);
-            setStatus(true, `AI premýšľa (Hĺbka ${currentThinkingLevel}/5)...`);
+            setStatus(true, isHolidaySeasonActive() ? "AI uvažuje s vianočnou náladou..." : `AI premýšľa (Hĺbka ${currentThinkingLevel}/5)...`);
 
             try {
                 if (modelSelector.value === 'imagen-3.0-generate-002') {
@@ -975,8 +1108,12 @@ Pravidlá:
             wrapper.className = "flex items-start space-x-4 max-w-4xl mx-auto";
 
             const isUser = role === 'user';
-            const icon = isUser ? 'fa-user text-pink-400' : (currentMode === 'agents' ? 'fa-users-gear text-purple-400' : 'fa-brain text-cyan-400');
-            const author = isUser ? 'Vývojár' : (currentMode === 'agents' ? 'Roj Agentov' : 'Codex AI');
+            const icon = isUser 
+                ? 'fa-user text-pink-400' 
+                : (isHolidaySeasonActive() ? 'fa-snowflake text-cyan-300' : (currentMode === 'agents' ? 'fa-users-gear text-purple-400' : 'fa-brain text-cyan-400'));
+            const author = isUser 
+                ? 'Vývojár' 
+                : (isHolidaySeasonActive() ? 'Vianočný Codex AI 🎄' : (currentMode === 'agents' ? 'Roj Agentov' : 'Codex AI'));
 
             let thinkingHtml = '';
             if (thinking) {
@@ -1000,7 +1137,7 @@ Pravidlá:
                 </div>
                 <div class="space-y-1.5 flex-1 overflow-hidden">
                     <div class="flex items-center space-x-2">
-                        <span class="font-bold text-xs ${isUser ? 'text-pink-400' : 'text-cyan-400'}">${author}</span>
+                        <span class="font-bold text-xs ${isUser ? 'text-pink-400' : (isHolidaySeasonActive() ? 'text-emerald-300' : 'text-cyan-400')}">${author}</span>
                         <span class="text-[10px] text-slate-500">${new Date().toLocaleTimeString()}</span>
                     </div>
                     <div class="glass-card p-5 rounded-2xl border border-slate-800/80 text-slate-200 text-sm leading-relaxed overflow-x-auto relative">
@@ -1014,7 +1151,7 @@ Pravidlá:
             container.scrollTop = container.scrollHeight;
             hljs.highlightAll();
 
-            // Tlačidlá pri kóde
+            // Tlačidlá pri vygenerovanom kóde
             wrapper.querySelectorAll('pre code').forEach((codeBlock) => {
                 const parentPre = codeBlock.parentElement;
                 const rawCode = codeBlock.innerText;
@@ -1207,7 +1344,7 @@ Pravidlá:
         }
 
         /**
-         * 12. POMOCNÉ FUNKCIE A NASTAVENIA
+         * 12. NASTAVENIA & POMOCNÉ FUNKCIE
          */
         function setStatus(active, text = "") {
             const ind = document.getElementById('statusIndicator');
@@ -1260,6 +1397,9 @@ Pravidlá:
             await loadPaidTierStatus();
             await loadQuota();
 
+            // Kontrola a aktivácia vianočného režimu (18.12. - 3.1.)
+            initHolidayVisuals();
+
             // Obnovenie uloženej úrovne uvažovania
             const savedThinking = await dbGet('appState', 'thinking_level');
             if (savedThinking && savedThinking.value) {
@@ -1281,7 +1421,7 @@ Pravidlá:
             const savedKey = await dbGet('appState', 'gemini_api_key');
             if (savedKey) scanGoogleRadar();
 
-            // Klávesové skratky
+            // Klávesové skratky Enter
             document.getElementById('promptInput').addEventListener('keydown', (e) => {
                 if (e.key === 'Enter' && !e.shiftKey) {
                     e.preventDefault();
