@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>CODEX // QUANTUM APEX OS v7.5 (Dual-Engine & Free AI)</title>
+    <title>CODEX // QUANTUM APEX OS v7.6 (Settings Fixed)</title>
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
     <!-- FontAwesome 6.5 -->
@@ -45,7 +45,7 @@
         }
 
         .glass-card {
-            background: rgba(7, 11, 20, 0.82);
+            background: rgba(7, 11, 20, 0.85);
             backdrop-filter: blur(24px);
             -webkit-backdrop-filter: blur(24px);
             border: 1px solid rgba(255, 255, 255, 0.12);
@@ -116,7 +116,7 @@
                     POVINNÉ OVERENIE VEKU <span class="text-rose-500">18+</span>
                 </h2>
                 <p class="text-xs text-slate-300 max-w-lg mx-auto leading-relaxed">
-                    Tento kódovací a systémový Codex obsahuje pokročilé nástroje, multi-agentov a generátory vyhradené pre dospelých. Vyberte si spôsob overenia pre plný prístup.
+                    Tento kódovací a systémový Codex obsahuje pokročilé nástroje a multi-agentov vyhradených pre dospelých. Vyberte si spôsob overenia pre plný prístup.
                 </p>
             </div>
 
@@ -132,7 +132,7 @@
                             </span>
                             <span class="text-[9px] bg-cyan-950 px-2 py-0.5 rounded text-cyan-300 border border-cyan-500/30">AI Odhad Veku</span>
                         </div>
-                        <p class="text-[11px] text-slate-400">Naskenujte tvár webkamerou alebo fotkou. Kvantový algoritmus overí plnoletosť.</p>
+                        <p class="text-[11px] text-slate-400">Naskenujte tvár webkamerou. Kvantový algoritmus overí plnoletosť.</p>
                     </div>
 
                     <div id="cameraContainer" class="hidden relative w-full h-36 bg-black rounded-xl overflow-hidden border border-cyan-500/40">
@@ -200,7 +200,7 @@
                         <i id="kernelIcon" class="fa-solid fa-brain text-cyan-400 text-lg"></i>
                     </div>
                     <div>
-                        <h1 class="text-sm font-black tracking-widest rainbow-text">CODEX // APEX 7.5</h1>
+                        <h1 class="text-sm font-black tracking-widest rainbow-text">CODEX // APEX 7.6</h1>
                         <p id="holidaySubtext" class="text-[9px] text-cyan-400/80 font-bold tracking-widest uppercase">Dual-Engine & Free AI</p>
                     </div>
                 </div>
@@ -256,7 +256,7 @@
                 </div>
             </div>
 
-            <!-- VÝBER MODELOV (GOOGLE + BEZPLATNÉ OPEN SOURCE MODELY BEZ KĽÚČA) -->
+            <!-- VÝBER MODELOV -->
             <div class="p-3 border-b border-slate-800/80">
                 <div class="flex items-center justify-between mb-1.5">
                     <span class="text-[10px] font-bold text-slate-400 uppercase tracking-wider">AI Model</span>
@@ -324,7 +324,7 @@
                 <span id="ageVerifiedStatusDot" class="w-2 h-2 rounded-full bg-rose-500"></span>
                 <span id="ageVerifiedStatusText">Vek: Neoverený</span>
             </span>
-            <span id="holidayBadge" class="text-[10px] font-mono text-slate-500">v7.5</span>
+            <span id="holidayBadge" class="text-[10px] font-mono text-slate-500">v7.6</span>
         </div>
     </aside>
 
@@ -390,7 +390,7 @@
                         <span class="text-[10px] text-slate-500">Práve teraz</span>
                     </div>
                     <div id="welcomeMessageContent" class="glass-card p-5 rounded-2xl border border-slate-800/80 text-slate-200 text-sm leading-relaxed shadow-xl">
-                        Systém pripravený. Máte k dispozícii **bezplatné open-source AI modely (bez nutnosti API kľúča)** aj **opravené Google Gemini rozhranie**.
+                        Systém pripravený. Máte k dispozícii **bezplatné open-source AI modely (bez nutnosti API kľúča)** aj **Google Gemini rozhranie**.
                     </div>
                 </div>
             </div>
@@ -414,7 +414,7 @@
                     <button onclick="clearTerminal()" class="hover:text-cyan-300 text-[10px]">Vymazať</button>
                 </div>
                 <div id="terminalOutput" class="h-24 overflow-y-auto bg-black/90 rounded-lg p-2.5 font-mono text-xs text-emerald-400 border border-slate-800 select-text">
-                    [Kernel CLI v7.5 pripravený.]
+                    [Kernel CLI v7.6 pripravený.]
                 </div>
                 <div class="flex gap-2">
                     <span class="text-cyan-400 text-sm font-bold flex items-center font-mono">$</span>
@@ -500,19 +500,21 @@
         </div>
     </div>
 
-    <!-- NASTAVENIA MODAL -->
-    <div id="settingsModal" class="hidden fixed inset-0 bg-black/85 backdrop-blur-md flex items-center justify-center z-50 p-4">
-        <div class="glass-card w-full max-w-md rounded-2xl border border-slate-700 p-6 space-y-4">
+    <!-- =============================================================== -->
+    <!-- NASTAVENIA MODAL (OPRAVENÉ TLAČIDLO ULOŽIŤ & FOOLPROOF LOGIKA) -->
+    <!-- =============================================================== -->
+    <div id="settingsModal" class="hidden fixed inset-0 bg-black/85 backdrop-blur-md flex items-center justify-center z-[70] p-4 transition-all duration-300">
+        <div class="glass-card w-full max-w-md rounded-2xl border border-slate-700 p-6 space-y-4 shadow-2xl relative">
             <div class="flex justify-between items-center border-b border-slate-800 pb-3">
                 <h3 class="text-sm font-bold text-cyan-400 flex items-center gap-2">
                     <i class="fa-solid fa-sliders"></i> Nastavenia, Bezpečnosť & API
                 </h3>
-                <button onclick="closeSettings()" class="text-slate-400 hover:text-white"><i class="fa-solid fa-xmark"></i></button>
+                <button onclick="closeSettings()" class="text-slate-400 hover:text-white transition"><i class="fa-solid fa-xmark"></i></button>
             </div>
 
             <div>
                 <label class="text-xs text-slate-300 font-semibold block mb-1">Google Gemini API Kľúč (Pre Google modely):</label>
-                <input type="password" id="apiKeyInput" placeholder="AIzaSy..." class="w-full bg-[#080d1a] border border-slate-700 rounded-lg p-2.5 text-xs text-cyan-300 focus:outline-none focus:border-cyan-400 font-mono">
+                <input type="password" id="apiKeyInput" placeholder="AIzaSy..." class="w-full bg-[#080d1a] border border-slate-700 rounded-lg p-2.5 text-xs text-cyan-300 focus:outline-none focus:border-cyan-400 font-mono transition">
                 <p class="text-[10px] text-slate-500 mt-1">Ak použijete bezplatné open-source modely, kľúč nie je potrebný.</p>
             </div>
 
@@ -521,7 +523,7 @@
                 <label class="text-xs text-slate-300 font-semibold block mb-1">Stav overenia veku (18+):</label>
                 <div class="flex items-center justify-between p-2 rounded-lg bg-black/60 border border-slate-800 text-xs">
                     <span id="settingsAgeStatus" class="text-slate-400 font-mono">Neoverené</span>
-                    <button onclick="reopenAgeGate()" class="text-cyan-400 hover:underline text-[11px]">Znova overiť vek</button>
+                    <button onclick="reopenAgeGate()" class="text-cyan-400 hover:underline text-[11px] font-semibold">Znova overiť vek</button>
                 </div>
             </div>
 
@@ -534,9 +536,12 @@
                 </div>
             </div>
 
+            <!-- OPRAVENÉ SPODNÉ TLAČIDLÁ -->
             <div class="pt-3 border-t border-slate-800 flex justify-between items-center">
-                <button onclick="resetQuotaManually()" class="text-xs text-yellow-400 hover:underline">Resetovať limit na 100%</button>
-                <button onclick="saveSettings()" class="px-4 py-2 bg-cyan-600 hover:bg-cyan-500 text-white rounded-lg text-xs font-bold transition">Uložiť</button>
+                <button type="button" onclick="resetQuotaManually()" class="text-xs text-yellow-400 hover:underline transition">Resetovať limit na 100%</button>
+                <button type="button" id="saveSettingsBtn" onclick="saveSettings()" class="px-5 py-2.5 bg-cyan-600 hover:bg-cyan-500 active:scale-95 text-white rounded-lg text-xs font-bold transition flex items-center gap-2 shadow-[0_0_15px_rgba(6,182,212,0.35)]">
+                    <i class="fa-solid fa-floppy-disk text-xs"></i> <span>Uložiť</span>
+                </button>
             </div>
         </div>
     </div>
@@ -578,8 +583,10 @@
                 text.className = "text-emerald-400 font-bold";
                 headerBadge.className = "text-xs text-emerald-400 font-bold flex items-center gap-1.5";
                 headerBadge.innerHTML = `<i class="fa-solid fa-shield-check text-emerald-400"></i> Overené 18+ (Plný Prístup)`;
-                settingsStatus.innerText = `Overené (${verifiedAge} rokov, Biometria/ID)`;
-                settingsStatus.className = "text-emerald-400 font-bold font-mono";
+                if (settingsStatus) {
+                    settingsStatus.innerText = `Overené (${verifiedAge} rokov, Biometria/ID)`;
+                    settingsStatus.className = "text-emerald-400 font-bold font-mono";
+                }
                 unlockAllFeaturesForAdults();
             } else {
                 gate.classList.add('hidden');
@@ -588,8 +595,10 @@
                 text.className = "text-rose-400 font-bold";
                 headerBadge.className = "text-xs text-rose-400 font-bold flex items-center gap-1.5";
                 headerBadge.innerHTML = `<i class="fa-solid fa-lock text-rose-400"></i> Obmedzený režim pre neplnoletých`;
-                settingsStatus.innerText = "Neoverené (Funkcie zamknuté)";
-                settingsStatus.className = "text-rose-400 font-mono";
+                if (settingsStatus) {
+                    settingsStatus.innerText = "Neoverené (Funkcie zamknuté)";
+                    settingsStatus.className = "text-rose-400 font-mono";
+                }
                 lockFeaturesForMinors();
             }
         }
@@ -733,7 +742,7 @@
 
             document.getElementById('holidayBanner').classList.remove('hidden');
             document.getElementById('holidaySubtext').innerText = "🎄 Vianočná Edícia";
-            document.getElementById('holidayBadge').innerText = "v7.5 🎄";
+            document.getElementById('holidayBadge').innerText = "v7.6 🎄";
             document.getElementById('kernelIcon').className = "fa-solid fa-snowflake text-cyan-300 text-lg animate-spin";
             document.getElementById('welcomeMessageContent').innerHTML = `
                 🎄 <strong>Šťastné a veselé sviatky!</strong> Vianočný režim je aktívny.<br>
@@ -933,15 +942,15 @@
         async function scanGoogleRadar() {
             const icon = document.getElementById('radarIcon');
             const status = document.getElementById('radarStatusText');
-            icon.classList.add('fa-spin');
-            status.innerText = "Radar: Skenujem...";
+            if (icon) icon.classList.add('fa-spin');
+            if (status) status.innerText = "Radar: Skenujem...";
 
             const apiKeyData = await dbGet('appState', 'gemini_api_key');
             const apiKey = apiKeyData ? apiKeyData.value : null;
 
             if (!apiKey) {
-                icon.classList.remove('fa-spin');
-                status.innerText = "Radar: Chýba API";
+                if (icon) icon.classList.remove('fa-spin');
+                if (status) status.innerText = "Radar: Chýba API";
                 return;
             }
 
@@ -974,7 +983,7 @@
                         }
                     });
 
-                    status.innerText = `Radar: Online (${data.models.length})`;
+                    if (status) status.innerText = `Radar: Online (${data.models.length})`;
                     if (newLockedCount > 0 && !isPaidGoogleTier) {
                         document.getElementById('googleUpdateText').innerText = `🚀 Google Radar: ${newLockedCount} nových modelov (Zamknuté)!`;
                         document.getElementById('googleUpdateBanner').classList.remove('hidden');
@@ -983,14 +992,14 @@
                     }
                 }
             } catch (e) {
-                status.innerText = "Radar: Lokálny";
+                if (status) status.innerText = "Radar: Lokálny";
             } finally {
-                icon.classList.remove('fa-spin');
+                if (icon) icon.classList.remove('fa-spin');
             }
         }
 
         /**
-         * 5. SYSTÉM RELÁCIÍ (NOVÝ CHAT A STARÉ CHATY)
+         * 5. SYSTÉM RELÁCIÍ
          */
         async function createNewChatSession() {
             currentSessionId = 'session_' + Date.now();
@@ -1198,20 +1207,15 @@ Pravidlá:
         }
 
         /**
-         * 9. OPRAVENÉ VOLANIE GOOGLE API & BEZPLATNÁ AI SIEŤ (BEZ KĽÚČA)
+         * 9. OPRAVENÉ VOLANIE GOOGLE API & BEZPLATNÁ AI SIEŤ
          */
-
-        // Funkcia na volanie bezplatných open-source modelov bez API kľúča
         async function fetchFreeAIResponse(modelName, messagesPayload) {
-            // Mapovanie na verejné otvorené modely
             let publicModel = "qwen-coder";
             if (modelName === 'free-deepseek-r1') publicModel = "deepseek";
             if (modelName === 'free-mistral') publicModel = "mistral";
             if (modelName === 'free-llama') publicModel = "llama";
 
-            // Verejné bezkľúčové REST rozhranie (HuggingFace / Pollinations architektúra)
             const endpoint = "https://text.pollinations.ai/";
-            
             const response = await fetch(endpoint, {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
@@ -1225,20 +1229,16 @@ Pravidlá:
             if (!response.ok) {
                 throw new Error("Verejná bezplatná sieť je dočasne vyťažená. Skúste znova.");
             }
-
             return await response.text();
         }
 
-        // Opravené duálne volanie Google Gemini (OpenAI fallback na natívny generateContent)
         async function fetchGoogleGeminiResponse(model, messagesPayload, apiKey) {
             let actualModel = model;
             if (model === 'nano-banana-2-lite') actualModel = 'gemini-1.5-flash';
 
-            // Pokus 1: Natívny stabilný Google API Endpoint (funguje v každom prehliadači s kľúčom)
+            // Pokus 1: Natívny stabilný Google API Endpoint
             try {
                 const nativeUrl = `https://generativelanguage.googleapis.com/v1beta/models/${actualModel}:generateContent?key=${apiKey}`;
-                
-                // Konverzia správ na Google formát
                 const contents = messagesPayload.map(m => ({
                     role: m.role === 'assistant' ? 'model' : 'user',
                     parts: [{ text: m.content }]
@@ -1262,42 +1262,33 @@ Pravidlá:
                     }
                 }
             } catch (nativeErr) {
-                console.warn("Natívny Google endpoint hlási chybu, skúšam OpenAI kompatibilný most...", nativeErr);
+                console.warn("Skúšam záložné rozhranie...", nativeErr);
             }
 
             // Pokus 2: OpenAI kompatibilný Google Endpoint
-            const openAiUrl = `https://generativelanguage.googleapis.com/v1beta/openai/chat/completions`;
-            const openAiRes = await fetch(openAiUrl, {
-                method: 'POST',
-                headers: {
-                    'Content-Type': 'application/json',
-                    'Authorization': `Bearer ${apiKey}`
-                },
-                body: JSON.stringify({
-                    model: actualModel,
-                    messages: messagesPayload,
-                    temperature: currentMode === 'codex' ? 0.1 : 0.3
-                })
-            });
+            try {
+                const openAiUrl = `https://generativelanguage.googleapis.com/v1beta/openai/chat/completions`;
+                const openAiRes = await fetch(openAiUrl, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'Authorization': `Bearer ${apiKey}`
+                    },
+                    body: JSON.stringify({
+                        model: actualModel,
+                        messages: messagesPayload,
+                        temperature: currentMode === 'codex' ? 0.1 : 0.3
+                    })
+                });
 
-            if (openAiRes.ok) {
-                const data = await openAiRes.json();
-                return data.choices[0].message.content;
-            }
-
-            // Pokus 3: Záložný stabilný gemini-1.5-flash
-            const fallbackUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-1.5-flash:generateContent?key=${apiKey}`;
-            const fallbackRes = await fetch(fallbackUrl, {
-                method: 'POST',
-                headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({
-                    contents: [{ role: 'user', parts: [{ text: messagesPayload[messagesPayload.length - 1].content }] }]
-                })
-            });
-
-            if (fallbackRes.ok) {
-                const fbData = await fallbackRes.json();
-                return fbData.candidates[0].content.parts[0].text;
+                if (openAiRes.ok) {
+                    const data = await openAiRes.json();
+                    if (data.choices && data.choices[0]?.message?.content) {
+                        return data.choices[0].message.content;
+                    }
+                }
+            } catch (openAiErr) {
+                console.warn("Záložný most hlási chybu...", openAiErr);
             }
 
             throw new Error("Google API kľúč odmietol spojenie. Skontrolujte kľúč alebo použite bezplatné modely.");
@@ -1312,7 +1303,6 @@ Pravidlá:
             const selectedModel = modelSelector.value;
             const opt = modelSelector.selectedOptions[0];
 
-            // Kontrola 18+
             if (!isAgeVerified && selectedModel !== 'free-qwen-coder' && selectedModel !== 'nano-banana-2-lite') {
                 alert("⛔ Tento model vyžaduje overenie veku 18+.");
                 return;
@@ -1327,7 +1317,7 @@ Pravidlá:
 
                 if (!apiKey) {
                     openSettings();
-                    alert("Tento Google model vyžaduje Gemini API kľúč. Pre použitie bez kľúča vyberte model zo sekcie 'Bezplatné Modely bez API Kľúča'.");
+                    alert("Tento Google model vyžaduje Gemini API kľúč. Pre použitie bez kľúča zvoľte bezplatný model.");
                     return;
                 }
             }
@@ -1343,7 +1333,6 @@ Pravidlá:
             setStatus(true, isFreeModel ? `Otvorená sieť spracováva dopyt (${opt.text})...` : "Google AI komunikuje s API...");
 
             try {
-                // 1. Bezplatný FLUX obrázok (Bez kľúča)
                 if (selectedModel === 'free-flux-image') {
                     const imgUrl = `https://image.pollinations.ai/prompt/${encodeURIComponent(prompt + ", 8k render, octane render, game ready")}?width=800&height=800&nologo=true`;
                     const imgHtml = `
@@ -1352,15 +1341,11 @@ Pravidlá:
                             <img src="${imgUrl}" class="rounded-xl border border-cyan-500/50 shadow-[0_0_20px_rgba(0,242,254,0.3)] max-w-md w-full" alt="Rendered Art" />
                         </div>
                     `;
-                    appendMessage('ai', imgHtml, "Vygenerované cez bezplatnú otvorenú neurónovú sieť FLUX.1.");
+                    appendMessage('ai', imgHtml, "Vygenerované cez bezplatnú otvorenú sieť FLUX.1.");
                     await dbSet('chatHistory', { sessionId: currentSessionId, role: 'ai', content: imgHtml, timestamp: Date.now() });
-                }
-                // 2. Google Imagen 3 (S kľúčom)
-                else if (selectedModel === 'imagen-3.0-generate-002') {
+                } else if (selectedModel === 'imagen-3.0-generate-002') {
                     await handleGoogleImageGen(prompt, apiKey);
-                } 
-                // 3. Textové & Kódovacie modely
-                else {
+                } else {
                     const history = await dbGetAll('chatHistory');
                     const sessionHistory = history.filter(h => h.sessionId === currentSessionId);
                     const recent = sessionHistory.slice(-8).map(h => ({
@@ -1701,7 +1686,7 @@ Pravidlá:
         }
 
         /**
-         * 13. NASTAVENIA & POMOCNÉ FUNKCIE
+         * 13. NASTAVENIA & OPRAVENÉ TLAČIDLO ULOŽIŤ
          */
         function setStatus(active, text = "") {
             const ind = document.getElementById('statusIndicator');
@@ -1731,8 +1716,21 @@ Pravidlá:
         }
 
         async function openSettings() {
-            const saved = await dbGet('appState', 'gemini_api_key');
-            if (saved) document.getElementById('apiKeyInput').value = saved.value;
+            try {
+                if (!db) await initDB();
+                const saved = await dbGet('appState', 'gemini_api_key');
+                document.getElementById('apiKeyInput').value = (saved && saved.value) ? saved.value : '';
+
+                const statusEl = document.getElementById('settingsAgeStatus');
+                if (statusEl) {
+                    statusEl.innerText = isAgeVerified 
+                        ? `Overené (${verifiedAge || 18}+ rokov, Plný prístup)` 
+                        : "Neoverené (Obmedzený režim)";
+                    statusEl.className = isAgeVerified ? "text-emerald-400 font-bold font-mono" : "text-rose-400 font-mono";
+                }
+            } catch (e) {
+                console.warn("Chyba načítania nastavení:", e);
+            }
             document.getElementById('settingsModal').classList.remove('hidden');
         }
 
@@ -1740,19 +1738,60 @@ Pravidlá:
             document.getElementById('settingsModal').classList.add('hidden');
         }
 
+        // 100% OPRAVENÁ A SPOĽAHLIVÁ FUNKCIA ULOŽENIA NASTAVENÍ
         async function saveSettings() {
-            const key = document.getElementById('apiKeyInput').value.trim();
-            if (key) {
+            const btn = document.getElementById('saveSettingsBtn');
+            const originalHtml = btn ? btn.innerHTML : 'Uložiť';
+
+            try {
+                if (!db) await initDB();
+
+                if (btn) {
+                    btn.innerHTML = '<i class="fa-solid fa-circle-notch fa-spin"></i> Ukladám...';
+                    btn.disabled = true;
+                }
+
+                const keyInput = document.getElementById('apiKeyInput');
+                const key = keyInput ? keyInput.value.trim() : '';
+
+                // Uloženie kľúča (aj prázdneho reťazca, ak ho chce používateľ zmazať)
                 await dbSet('appState', { key: 'gemini_api_key', value: key });
-                await scanGoogleRadar();
+                updateModelInfo();
+
+                if (btn) {
+                    btn.innerHTML = '<i class="fa-solid fa-check"></i> Uložené!';
+                    btn.classList.replace('bg-cyan-600', 'bg-emerald-600');
+                }
+
+                // Zatvorenie okna po krátkej vizuálnej odozve
+                setTimeout(() => {
+                    if (btn) {
+                        btn.innerHTML = originalHtml;
+                        btn.classList.replace('bg-emerald-600', 'bg-cyan-600');
+                        btn.disabled = false;
+                    }
+                    closeSettings();
+                }, 500);
+
+                // Radar spúšťame na pozadí, neblokuje zatvorenie okna!
+                if (key) {
+                    scanGoogleRadar().catch(err => console.warn("Radar na pozadí:", err));
+                }
+            } catch (err) {
+                console.error("Chyba pri ukladaní:", err);
+                alert("Nepodarilo sa uložiť nastavenia: " + (err.message || err));
+                if (btn) {
+                    btn.innerHTML = originalHtml;
+                    btn.disabled = false;
+                }
             }
-            closeSettings();
         }
 
         async function resetQuotaManually() {
             quotaState.percent = 100.0;
             await dbSet('appState', { key: 'quota', value: quotaState });
             updateQuotaUI();
+            alert("✅ Mesačný limit bol úspešne resetovaný na 100.0%!");
             closeSettings();
         }
 
@@ -1763,7 +1802,7 @@ Pravidlá:
             await loadPaidTierStatus();
             await loadQuota();
 
-            // Kontrola a načítanie stavu overenia veku (18+)
+            // Kontrola overenia veku (18+)
             await initAgeVerification();
 
             // Kontrola vianočného režimu (18.12. - 3.1.)
@@ -1790,7 +1829,7 @@ Pravidlá:
             const savedKey = await dbGet('appState', 'gemini_api_key');
             if (savedKey) scanGoogleRadar();
 
-            // Klávesové skratky
+            // Enter v chate
             document.getElementById('promptInput').addEventListener('keydown', (e) => {
                 if (e.key === 'Enter' && !e.shiftKey) {
                     e.preventDefault();
@@ -1798,10 +1837,19 @@ Pravidlá:
                 }
             });
 
+            // Enter v termináli
             document.getElementById('terminalInput').addEventListener('keydown', (e) => {
                 if (e.key === 'Enter') {
                     e.preventDefault();
                     runTerminalCmd();
+                }
+            });
+
+            // Enter v nastaveniach na rýchle uloženie
+            document.getElementById('apiKeyInput').addEventListener('keydown', (e) => {
+                if (e.key === 'Enter') {
+                    e.preventDefault();
+                    saveSettings();
                 }
             });
         });
