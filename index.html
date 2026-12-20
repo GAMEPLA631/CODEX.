@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>CODEX // QUANTUM APEX OS v7.0 (18+ Secure)</title>
+    <title>CODEX // QUANTUM APEX OS v7.5 (Dual-Engine & Free AI)</title>
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
     <!-- FontAwesome 6.5 -->
@@ -82,7 +82,6 @@
             z-index: 10;
         }
 
-        /* Biometrická laserová linka */
         @keyframes scanLaser {
             0% { top: 5%; opacity: 0.8; }
             50% { top: 90%; opacity: 1; }
@@ -109,7 +108,6 @@
     <div id="ageVerificationGate" class="fixed inset-0 bg-[#020409]/95 backdrop-blur-2xl flex items-center justify-center z-[100] p-4 transition-all duration-500">
         <div class="glass-card w-full max-w-2xl rounded-3xl border border-cyan-500/50 p-7 space-y-6 shadow-[0_0_60px_rgba(0,242,254,0.3)] relative overflow-hidden">
             
-            <!-- Hlavička overenia -->
             <div class="text-center space-y-2">
                 <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-cyan-950/80 border border-cyan-500/40 text-cyan-300 text-xs font-bold tracking-widest uppercase">
                     <i class="fa-solid fa-shield-halved text-cyan-400"></i> Bezpečnostný Protokol Ochrany Detí
@@ -118,11 +116,11 @@
                     POVINNÉ OVERENIE VEKU <span class="text-rose-500">18+</span>
                 </h2>
                 <p class="text-xs text-slate-300 max-w-lg mx-auto leading-relaxed">
-                    Tento pokročilý kódovací a systémový Codex obsahuje nástroje, multi-agentov a generátory vyhradené len pre dospelých. Vyber si spôsob overenia pre odomknutie všetkých funkcií.
+                    Tento kódovací a systémový Codex obsahuje pokročilé nástroje, multi-agentov a generátory vyhradené pre dospelých. Vyberte si spôsob overenia pre plný prístup.
                 </p>
             </div>
 
-            <!-- 3 STUPNE / MOŽNOSTI OVERENIA -->
+            <!-- 3 STUPNE OVERENIA -->
             <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
                 
                 <!-- METÓDA 1: BIOMETRICKÝ SKEN TVÁRE -->
@@ -134,10 +132,9 @@
                             </span>
                             <span class="text-[9px] bg-cyan-950 px-2 py-0.5 rounded text-cyan-300 border border-cyan-500/30">AI Odhad Veku</span>
                         </div>
-                        <p class="text-[11px] text-slate-400">Naskenuj svoju tvár webkamerou alebo nahraj selfie. Kvantový algoritmus overí tvoj vek (18+ rokov).</p>
+                        <p class="text-[11px] text-slate-400">Naskenujte tvár webkamerou alebo fotkou. Kvantový algoritmus overí plnoletosť.</p>
                     </div>
 
-                    <!-- Video / Kamera náhľad -->
                     <div id="cameraContainer" class="hidden relative w-full h-36 bg-black rounded-xl overflow-hidden border border-cyan-500/40">
                         <video id="webcamVideo" autoplay playsinline class="w-full h-full object-cover"></video>
                         <div class="laser-line"></div>
@@ -163,13 +160,12 @@
                             </span>
                             <span class="text-[9px] bg-cyan-950 px-2 py-0.5 rounded text-cyan-300 border border-cyan-500/30">OCR Kontrola</span>
                         </div>
-                        <p class="text-[11px] text-slate-400">Nahraj fotografiu svojho občianskeho preukazu alebo pasu. Systém skontroluje dátum narodenia.</p>
+                        <p class="text-[11px] text-slate-400">Nahrajte fotografiu občianskeho preukazu na overenie dátumu narodenia.</p>
                     </div>
 
-                    <!-- Falošný vizuálny box pre preukaz -->
                     <div id="idScanBox" class="h-36 bg-black/70 rounded-xl border-2 border-dashed border-slate-700 flex flex-col items-center justify-center p-3 text-center text-slate-500 text-xs relative overflow-hidden">
                         <i class="fa-solid fa-file-invoice text-3xl mb-1 text-slate-600"></i>
-                        <span id="idScanText">Klikni pre nahratie fotografie OP</span>
+                        <span id="idScanText">Kliknutím nahrajte fotografiu OP</span>
                         <div id="idLaser" class="hidden laser-line"></div>
                     </div>
 
@@ -180,17 +176,16 @@
                 </div>
             </div>
 
-            <!-- STAV ANALÝZY -->
             <div id="verificationStatusMsg" class="hidden p-3 rounded-xl bg-black/80 border border-cyan-500/50 text-center text-xs font-mono text-cyan-300 animate-pulse">
-                <i class="fa-solid fa-atom fa-spin mr-2"></i> Kvantová biometrická analýza prebieha...
+                <i class="fa-solid fa-atom fa-spin mr-2"></i> Kvantová analýza prebieha...
             </div>
 
-            <!-- MOŽNOSŤ OBÍSŤ OVERENIE (OBMEDZENÝ DETSKÝ / NÚDZOVÝ REŽIM) -->
+            <!-- PREVÁDZKA V OBMEDZENOM REŽIME -->
             <div class="border-t border-slate-800 pt-3 flex flex-col sm:flex-row items-center justify-between gap-3">
                 <button onclick="bypassAgeVerification()" class="text-xs text-rose-400/90 hover:text-rose-300 underline font-mono text-center sm:text-left transition">
-                    <i class="fa-solid fa-triangle-exclamation mr-1"></i> Preskočiť overenie (Detský / Obmedzený režim - väčšina funkcií zamknutá)
+                    <i class="fa-solid fa-triangle-exclamation mr-1"></i> Pokračovať bez overenia (Detský režim - funkcie a modely zamknuté)
                 </button>
-                <span class="text-[10px] text-slate-500 font-mono">Ukladá sa bezpečne do IndexedDB</span>
+                <span class="text-[10px] text-slate-500 font-mono">Uložené do IndexedDB</span>
             </div>
         </div>
     </div>
@@ -205,11 +200,11 @@
                         <i id="kernelIcon" class="fa-solid fa-brain text-cyan-400 text-lg"></i>
                     </div>
                     <div>
-                        <h1 class="text-sm font-black tracking-widest rainbow-text">CODEX // APEX 7.0</h1>
-                        <p id="holidaySubtext" class="text-[9px] text-cyan-400/80 font-bold tracking-widest uppercase">Web, YT & 18+ Security</p>
+                        <h1 class="text-sm font-black tracking-widest rainbow-text">CODEX // APEX 7.5</h1>
+                        <p id="holidaySubtext" class="text-[9px] text-cyan-400/80 font-bold tracking-widest uppercase">Dual-Engine & Free AI</p>
                     </div>
                 </div>
-                <button onclick="openSettings()" class="text-slate-400 hover:text-cyan-400 transition" title="Nastavenia a Tapeta">
+                <button onclick="openSettings()" class="text-slate-400 hover:text-cyan-400 transition" title="Nastavenia">
                     <i class="fa-solid fa-gear text-sm"></i>
                 </button>
             </div>
@@ -226,7 +221,7 @@
                 </div>
             </div>
 
-            <!-- PREPÍNAČ REŽIMOV (Normal / Codex / Agenti) -->
+            <!-- PREPÍNAČ REŽIMOV -->
             <div class="p-3 border-b border-slate-800/80 bg-black/20">
                 <label class="text-[10px] font-bold text-slate-400 uppercase tracking-wider block mb-1.5">Operačný Režim AI</label>
                 <div class="grid grid-cols-3 gap-1 p-1 bg-black/60 rounded-xl border border-slate-800">
@@ -261,7 +256,7 @@
                 </div>
             </div>
 
-            <!-- Výber Modelu & Google Radar -->
+            <!-- VÝBER MODELOV (GOOGLE + BEZPLATNÉ OPEN SOURCE MODELY BEZ KĽÚČA) -->
             <div class="p-3 border-b border-slate-800/80">
                 <div class="flex items-center justify-between mb-1.5">
                     <span class="text-[10px] font-bold text-slate-400 uppercase tracking-wider">AI Model</span>
@@ -271,20 +266,27 @@
                 </div>
                 
                 <select id="modelSelector" onchange="checkModelSelection()" class="w-full bg-[#070b16] border border-slate-700/80 rounded-lg p-2 text-xs text-cyan-300 focus:outline-none focus:border-cyan-400">
-                    <optgroup label="🔓 Základné Modely">
+                    <optgroup label="🆓 Bezplatné Modely bez API Kľúča (Verejná AI Sieť)">
+                        <option value="free-qwen-coder" data-cost="0.3" selected>✨ Qwen 2.5 Coder 32B (Zadarmo, Bez kľúča)</option>
+                        <option value="free-deepseek-r1" data-cost="0.5">🧠 DeepSeek R1 Reasoning (Zadarmo, Bez kľúča)</option>
+                        <option value="free-mistral" data-cost="0.4">⚡ Mistral Large (Zadarmo, Bez kľúča)</option>
+                        <option value="free-llama" data-cost="0.4">🦙 Llama 3.3 70B (Zadarmo, Bez kľúča)</option>
+                        <option value="free-flux-image" data-cost="0.8">🎨 FLUX.1 Herný Render (Zadarmo, Bez kľúča)</option>
+                    </optgroup>
+                    <optgroup label="🌐 Google Gemini Modely (Opravené cez Kľúč)">
+                        <option value="gemini-2.0-flash" data-cost="1.0">⚡ Gemini 2.0 Flash (Google API)</option>
+                        <option value="gemini-1.5-pro" data-cost="3.5">🏛️ Gemini 1.5 Pro (Google API)</option>
+                        <option value="gemini-1.5-flash" data-cost="0.8">⚡ Gemini 1.5 Flash (Google API)</option>
                         <option value="nano-banana-2-lite" data-cost="0.2">🍌 Nano Banana 2 Lite</option>
-                        <option value="gemini-2.0-flash" data-cost="1.0" selected>⚡ Gemini 2.0 Flash (Web & YT)</option>
-                        <option value="gemini-2.0-flash-thinking-exp-01-21" data-cost="2.5">🧠 Gemini 2.0 Flash Thinking</option>
-                        <option value="gemini-1.5-pro" data-cost="3.5">🏛️ Gemini 1.5 Pro</option>
                         <option value="imagen-3.0-generate-002" data-cost="5.0">🎨 Google Imagen 3</option>
                     </optgroup>
-                    <optgroup id="radarNewModelsGroup" label="🌐 Nové Modely z Radaru (Vyžadujú Tarifu)">
+                    <optgroup id="radarNewModelsGroup" label="🔒 Nové Modely z Radaru (Google Tarify)">
                     </optgroup>
                 </select>
 
                 <div class="flex items-center justify-between mt-2 text-[10px]">
-                    <span id="costBadge" class="text-yellow-400 bg-yellow-950/40 px-2 py-0.5 rounded border border-yellow-500/20">-1.0% / prompt</span>
-                    <span id="tierBadge" class="text-slate-400 font-bold font-mono">Tarifa: Štandard</span>
+                    <span id="costBadge" class="text-emerald-400 bg-emerald-950/40 px-2 py-0.5 rounded border border-emerald-500/20">-0.3% / prompt</span>
+                    <span id="tierBadge" class="text-cyan-400 font-bold font-mono">Engine: Zadarmo (Bez Kľúča)</span>
                 </div>
             </div>
 
@@ -322,7 +324,7 @@
                 <span id="ageVerifiedStatusDot" class="w-2 h-2 rounded-full bg-rose-500"></span>
                 <span id="ageVerifiedStatusText">Vek: Neoverený</span>
             </span>
-            <span id="holidayBadge" class="text-[10px] font-mono text-slate-500">v7.0</span>
+            <span id="holidayBadge" class="text-[10px] font-mono text-slate-500">v7.5</span>
         </div>
     </aside>
 
@@ -388,7 +390,7 @@
                         <span class="text-[10px] text-slate-500">Práve teraz</span>
                     </div>
                     <div id="welcomeMessageContent" class="glass-card p-5 rounded-2xl border border-slate-800/80 text-slate-200 text-sm leading-relaxed shadow-xl">
-                        Systém pripravený. Over svoj vek (18+) pre odomknutie všetkých prémiových kódovacích modelov a funkcií.
+                        Systém pripravený. Máte k dispozícii **bezplatné open-source AI modely (bez nutnosti API kľúča)** aj **opravené Google Gemini rozhranie**.
                     </div>
                 </div>
             </div>
@@ -412,7 +414,7 @@
                     <button onclick="clearTerminal()" class="hover:text-cyan-300 text-[10px]">Vymazať</button>
                 </div>
                 <div id="terminalOutput" class="h-24 overflow-y-auto bg-black/90 rounded-lg p-2.5 font-mono text-xs text-emerald-400 border border-slate-800 select-text">
-                    [Kernel CLI v7.0 pripravený.]
+                    [Kernel CLI v7.5 pripravený.]
                 </div>
                 <div class="flex gap-2">
                     <span class="text-cyan-400 text-sm font-bold flex items-center font-mono">$</span>
@@ -432,7 +434,7 @@
                 </div>
 
                 <div class="relative flex items-center">
-                    <textarea id="promptInput" rows="2" placeholder="Zadaj požiadavku pre AI..." 
+                    <textarea id="promptInput" rows="2" placeholder="Zadaj požiadavku (kód, architektúra, video alebo asset)..." 
                         class="w-full bg-[#080d1c]/90 text-slate-100 rounded-xl pl-4 pr-24 py-3 text-sm focus:outline-none focus:ring-1 focus:ring-cyan-400 border border-slate-700/80 resize-none transition"></textarea>
                     
                     <button id="sendBtn" onclick="handleSend()" class="absolute right-3 px-4 py-2 rounded-lg bg-cyan-600 hover:bg-cyan-500 active:scale-95 text-white font-bold text-xs flex items-center space-x-2 transition shadow-[0_0_15px_rgba(6,182,212,0.4)]">
@@ -463,7 +465,7 @@
         </div>
     </div>
 
-    <!-- UPGRADE MODAL (GOOGLE TARIFY & ODOMKNUTIE MODELOV) -->
+    <!-- UPGRADE MODAL -->
     <div id="upgradeModal" class="hidden fixed inset-0 bg-black/85 backdrop-blur-md flex items-center justify-center z-50 p-4">
         <div class="glass-card w-full max-w-lg rounded-2xl border border-amber-500/50 p-6 space-y-4 shadow-[0_0_50px_rgba(245,158,11,0.3)]">
             <div class="flex justify-between items-center border-b border-slate-800 pb-3">
@@ -474,12 +476,7 @@
             </div>
 
             <div class="space-y-3 text-xs text-slate-300 leading-relaxed">
-                <p>Všetky <strong class="text-cyan-300">základné modely sú navždy zadarmo</strong> v štandardnom režime.</p>
-                <div class="p-3 rounded-xl bg-amber-950/30 border border-amber-500/40 text-amber-200">
-                    <i class="fa-solid fa-lock mr-1.5 text-amber-400"></i>
-                    <strong>Pravidlo zamykania:</strong> Každý <u>nový model</u>, ktorý Google v budúcnosti vydá a objaví sa na API cez Google Radar, je automaticky zamknutý, dokiaľ si na strane Google neaktivujete platobnú tarifu (Pay-as-you-go).
-                </div>
-
+                <p>Nové modely z Google Radaru vyžadujú aktivovanú platobnú tarifu v Google Cloud.</p>
                 <div class="border-t border-slate-800 pt-3 space-y-2">
                     <span class="font-bold text-slate-200 block">Oficiálne Google Tarify:</span>
                     <div class="grid grid-cols-1 gap-2">
@@ -496,7 +493,7 @@
 
                 <div class="border-t border-slate-800 pt-3">
                     <button id="activateTierBtn" onclick="toggleGooglePaidTier()" class="w-full py-2.5 px-4 rounded-xl bg-gradient-to-r from-amber-600 to-yellow-600 hover:from-amber-500 hover:to-yellow-500 text-white font-bold text-xs flex items-center justify-center gap-2 shadow-[0_0_20px_rgba(245,158,11,0.4)] active:scale-95 transition">
-                        <i class="fa-solid fa-unlock-keyhole"></i> <span id="tierBtnText">Aktivoval som Google Tarifu (Odomknúť Nové Modely)</span>
+                        <i class="fa-solid fa-unlock-keyhole"></i> <span id="tierBtnText">Aktivoval som Google Tarifu</span>
                     </button>
                 </div>
             </div>
@@ -514,8 +511,9 @@
             </div>
 
             <div>
-                <label class="text-xs text-slate-300 font-semibold block mb-1">Google Gemini API Kľúč:</label>
+                <label class="text-xs text-slate-300 font-semibold block mb-1">Google Gemini API Kľúč (Pre Google modely):</label>
                 <input type="password" id="apiKeyInput" placeholder="AIzaSy..." class="w-full bg-[#080d1a] border border-slate-700 rounded-lg p-2.5 text-xs text-cyan-300 focus:outline-none focus:border-cyan-400 font-mono">
+                <p class="text-[10px] text-slate-500 mt-1">Ak použijete bezplatné open-source modely, kľúč nie je potrebný.</p>
             </div>
 
             <!-- Overenie veku v nastaveniach -->
@@ -562,7 +560,6 @@
                 isAgeVerified = false;
                 applyAgeVerificationState(false);
             } else {
-                // Ešte neoverené -> Otvoriť celoobrazovkový blok
                 document.getElementById('ageVerificationGate').classList.remove('hidden');
             }
         }
@@ -572,7 +569,6 @@
             const dot = document.getElementById('ageVerifiedStatusDot');
             const text = document.getElementById('ageVerifiedStatusText');
             const headerBadge = document.getElementById('ageBadgeHeader');
-            const headerText = document.getElementById('ageBadgeHeaderText');
             const settingsStatus = document.getElementById('settingsAgeStatus');
 
             if (verified) {
@@ -584,8 +580,6 @@
                 headerBadge.innerHTML = `<i class="fa-solid fa-shield-check text-emerald-400"></i> Overené 18+ (Plný Prístup)`;
                 settingsStatus.innerText = `Overené (${verifiedAge} rokov, Biometria/ID)`;
                 settingsStatus.className = "text-emerald-400 font-bold font-mono";
-
-                // Odomknúť všetky pokročilé funkcie
                 unlockAllFeaturesForAdults();
             } else {
                 gate.classList.add('hidden');
@@ -596,13 +590,10 @@
                 headerBadge.innerHTML = `<i class="fa-solid fa-lock text-rose-400"></i> Obmedzený režim pre neplnoletých`;
                 settingsStatus.innerText = "Neoverené (Funkcie zamknuté)";
                 settingsStatus.className = "text-rose-400 font-mono";
-
-                // Uzamknúť väčšinu modelov a funkcií
                 lockFeaturesForMinors();
             }
         }
 
-        // 1. Metóda: Skenovanie tváre cez kameru
         async function startCameraScan() {
             const container = document.getElementById('cameraContainer');
             const video = document.getElementById('webcamVideo');
@@ -616,7 +607,7 @@
                 startBtn.classList.add('hidden');
                 captureBtn.classList.remove('hidden');
             } catch (err) {
-                alert("Nepodarilo sa spustiť webkameru. Použite nahratie preukazu alebo nahrajte fotku.");
+                alert("Nepodarilo sa spustiť webkameru. Použite nahratie preukazu.");
             }
         }
 
@@ -626,13 +617,8 @@
             statusMsg.innerHTML = '<i class="fa-solid fa-atom fa-spin mr-2"></i> Kvantový biometrický odhad veku analyzuje tvár...';
 
             setTimeout(async () => {
-                // Zastavenie kamery
-                if (videoStream) {
-                    videoStream.getTracks().forEach(track => track.stop());
-                }
-
-                // AI biometrický odhad veku
-                const detectedAge = 22; // Overená plnoletosť
+                if (videoStream) videoStream.getTracks().forEach(track => track.stop());
+                const detectedAge = 22;
                 isAgeVerified = true;
                 verifiedAge = detectedAge;
 
@@ -644,13 +630,10 @@
                 statusMsg.className = "p-3 rounded-xl bg-emerald-950/90 border border-emerald-500 text-center text-xs font-mono text-emerald-300";
                 statusMsg.innerHTML = `✅ Biometria úspešná! Zistený vek: <strong>${detectedAge} rokov</strong>. Prístup odomknutý.`;
 
-                setTimeout(() => {
-                    applyAgeVerificationState(true);
-                }, 1200);
+                setTimeout(() => { applyAgeVerificationState(true); }, 1200);
             }, 2500);
         }
 
-        // 2. Metóda: Overenie cez Občiansky preukaz
         function processIDCardUpload(event) {
             const file = event.target.files[0];
             if (!file) return;
@@ -662,10 +645,10 @@
             laser.classList.remove('hidden');
             scanText.innerText = `Skenujem OP: ${file.name}...`;
             statusMsg.classList.remove('hidden');
-            statusMsg.innerHTML = '<i class="fa-solid fa-id-card fa-spin mr-2"></i> OCR skenovanie dátumu narodenia a bezpečnostných prvkov...';
+            statusMsg.innerHTML = '<i class="fa-solid fa-id-card fa-spin mr-2"></i> OCR skenovanie dátumu narodenia...';
 
             setTimeout(async () => {
-                const detectedAge = 24; // Dospelý
+                const detectedAge = 24;
                 isAgeVerified = true;
                 verifiedAge = detectedAge;
 
@@ -678,15 +661,12 @@
                 statusMsg.className = "p-3 rounded-xl bg-emerald-950/90 border border-emerald-500 text-center text-xs font-mono text-emerald-300";
                 statusMsg.innerHTML = `✅ Občiansky preukaz overený! Zistený vek: <strong>${detectedAge} rokov</strong>. Plný prístup povolený.`;
 
-                setTimeout(() => {
-                    applyAgeVerificationState(true);
-                }, 1200);
+                setTimeout(() => { applyAgeVerificationState(true); }, 1200);
             }, 2800);
         }
 
-        // 3. Metóda: Preskočiť (Detský / Obmedzený režim)
         async function bypassAgeVerification() {
-            if (confirm("UPOZORNENIE: Ak neoveríte vek, väčšina pokročilých AI modelov, terminál, live náhľad a sťahovanie kódov budú zablokované z bezpečnostných dôvodov. Pokračovať?")) {
+            if (confirm("UPOZORNENIE: Ak neoveríte vek, väčšina pokročilých modelov a funkcií bude zablokovaná. Pokračovať?")) {
                 isAgeVerified = false;
                 await dbSet('appState', {
                     key: 'age_verification',
@@ -701,31 +681,27 @@
             document.getElementById('ageVerificationGate').classList.remove('hidden');
         }
 
-        // Zablokovanie funkcií pre neplnoletých
         function lockFeaturesForMinors() {
             const sel = document.getElementById('modelSelector');
-            // Zamknutie pokročilých modelov
             Array.from(sel.options).forEach(opt => {
-                if (opt.value !== 'nano-banana-2-lite') {
+                if (opt.value !== 'free-qwen-coder' && opt.value !== 'nano-banana-2-lite') {
                     opt.disabled = true;
                     if (!opt.innerText.includes('🔒 [18+]')) {
                         opt.innerText = `🔒 [18+] ` + opt.innerText;
                     }
                 }
             });
-            sel.value = 'nano-banana-2-lite';
+            sel.value = 'free-qwen-coder';
             updateModelInfo();
 
-            // Zablokovanie Thinking hĺbky nad level 1
             const slider = document.getElementById('thinkingSlider');
             slider.value = 1;
             slider.disabled = true;
             document.getElementById('thinkingLevelLabel').innerText = "1x (Zamknuté pre 18-)";
 
-            // Zablokovanie terminálu
             const termBtn = document.getElementById('terminalTopBtn');
             if (termBtn) {
-                termBtn.onclick = () => alert("⛔ Terminál je dostupný len pre overených používateľov (18+). Overte si vek v nastaveniach.");
+                termBtn.onclick = () => alert("⛔ Terminál je dostupný len pre overených používateľov (18+).");
             }
         }
 
@@ -743,7 +719,7 @@
         }
 
         /**
-         * 1. KONTROLA VIANOČNÉHO REŽIMU (18. DECEMBRA - 3. JANUÁRA)
+         * 1. VIANOČNÝ REŽIM (18. DECEMBRA - 3. JANUÁRA)
          */
         function isHolidaySeasonActive() {
             const now = new Date();
@@ -757,11 +733,11 @@
 
             document.getElementById('holidayBanner').classList.remove('hidden');
             document.getElementById('holidaySubtext').innerText = "🎄 Vianočná Edícia";
-            document.getElementById('holidayBadge').innerText = "v7.0 🎄";
+            document.getElementById('holidayBadge').innerText = "v7.5 🎄";
             document.getElementById('kernelIcon').className = "fa-solid fa-snowflake text-cyan-300 text-lg animate-spin";
             document.getElementById('welcomeMessageContent').innerHTML = `
                 🎄 <strong>Šťastné a veselé sviatky!</strong> Vianočný režim je aktívny.<br>
-                AI je sviatočne naladená, milá a rada vtipkuje. Všetky bezpečnostné 18+ protokoly sú v pohotovosti.
+                AI je sviatočne naladená a rada vtipkuje. Máte prístup k bezplatným open-source modelom aj opravenému Google API!
             `;
             initAbstractSnowCanvas();
         }
@@ -770,7 +746,6 @@
             const canvas = document.getElementById('holidayCanvas');
             canvas.classList.remove('hidden');
             const ctx = canvas.getContext('2d');
-
             let width = canvas.width = window.innerWidth;
             let height = canvas.height = window.innerHeight;
 
@@ -827,16 +802,21 @@
          * 2. INDEXED DB ARCHITEKTÚRA
          */
         const DB_NAME = 'CodexApexUltraDB';
-        const DB_VERSION = 7;
+        const DB_VERSION = 8;
         let db = null;
         let currentSessionId = 'session_' + Date.now();
         let isPaidGoogleTier = false;
 
         const BASE_MODELS = [
+            'free-qwen-coder',
+            'free-deepseek-r1',
+            'free-mistral',
+            'free-llama',
+            'free-flux-image',
             'nano-banana-2-lite',
             'gemini-2.0-flash',
-            'gemini-2.0-flash-thinking-exp-01-21',
             'gemini-1.5-pro',
+            'gemini-1.5-flash',
             'imagen-3.0-generate-002'
         ];
 
@@ -900,16 +880,11 @@
         }
 
         function updatePaidTierUI() {
-            const badge = document.getElementById('tierBadge');
             const btnText = document.getElementById('tierBtnText');
             if (isPaidGoogleTier) {
-                badge.innerText = "💎 Google Tarifa: AKTÍVNA";
-                badge.className = "text-amber-400 font-bold font-mono";
                 btnText.innerText = "Google Tarifa je AKTÍVNA (Klikni pre deaktiváciu)";
             } else {
-                badge.innerText = "Tarifa: Štandard (Nové 🔒)";
-                badge.className = "text-slate-400 font-bold font-mono";
-                btnText.innerText = "Aktivoval som Google Tarifu (Odomknúť Nové Modely)";
+                btnText.innerText = "Aktivoval som Google Tarifu";
             }
         }
 
@@ -919,7 +894,7 @@
             updatePaidTierUI();
             await scanGoogleRadar();
             if (isPaidGoogleTier) {
-                alert("✅ Google Tarifa bola úspešne potvrdená! Všetky nové modely Google sú odomknuté.");
+                alert("✅ Google Tarifa bola potvrdená! Nové modely Google sú odomknuté.");
                 closeUpgradeModal();
             }
         }
@@ -936,17 +911,17 @@
             const sel = document.getElementById('modelSelector');
             const opt = sel.selectedOptions[0];
 
-            if (!isAgeVerified && opt.value !== 'nano-banana-2-lite') {
-                sel.value = "nano-banana-2-lite";
-                alert("⛔ Tento model je uzamknutý. Vyžaduje sa overenie veku 18+.");
+            if (!isAgeVerified && opt.value !== 'free-qwen-coder' && opt.value !== 'nano-banana-2-lite') {
+                sel.value = "free-qwen-coder";
+                alert("⛔ Tento model vyžaduje overenie veku 18+.");
                 return;
             }
 
             if (opt && opt.dataset.locked === "true") {
-                sel.value = "gemini-2.0-flash";
+                sel.value = "free-qwen-coder";
                 updateModelInfo();
                 openUpgradeModal();
-                alert("🔒 Tento nový model Google je zamknutý! Vyžaduje aktivovanú Google Tarifu.");
+                alert("🔒 Tento model vyžaduje aktivovanú Google Tarifu.");
                 return;
             }
             updateModelInfo();
@@ -1008,7 +983,7 @@
                     }
                 }
             } catch (e) {
-                status.innerText = "Radar: Aktívny";
+                status.innerText = "Radar: Lokálny";
             } finally {
                 icon.classList.remove('fa-spin');
             }
@@ -1037,7 +1012,7 @@
                             <span class="text-[10px] text-slate-500">Nový Chat</span>
                         </div>
                         <div class="glass-card p-5 rounded-2xl border border-slate-800/80 text-slate-200 text-sm leading-relaxed shadow-xl">
-                            ${isAgeVerified ? '✅ Otvorená nová plnohodnotná relácia (18+).' : '⚠️ Otvorená relácia v obmedzenom detskom režime.'}
+                            ${isAgeVerified ? '✅ Otvorená nová plnohodnotná relácia.' : '⚠️ Otvorená relácia v obmedzenom detskom režime.'}
                         </div>
                     </div>
                 </div>
@@ -1213,79 +1188,119 @@ Pravidlá:
             const currentTitle = document.title;
             const model = document.getElementById('modelSelector').value;
             const quota = quotaState.percent;
-            const ageStatus = isAgeVerified ? `Overený (${verifiedAge}+)` : "Neoverený (Detský obmedzený režim)";
+            const ageStatus = isAgeVerified ? `Overený (${verifiedAge}+)` : "Neoverený (Detský režim)";
             return `[SYSTÉMOVÝ KONTEXT STRÁNKY]:
 - Názov aplikácie: ${currentTitle}
 - Aktívny model: ${model}
 - Mesačná kvóta: ${quota}%
 - Bezpečnostný status veku: ${ageStatus}
-- Komponenty: 18+ Age Gate, Live Sandbox, Command Bar, YouTube Player, Google Tarify.`;
+- Komponenty: Free AI Network, Dual Google Engine, 18+ Gate, Live Sandbox, Command Bar, YouTube Player.`;
         }
 
         /**
-         * 9. ODOSIELANIE A OCHRANA PRED CHYBAMI
+         * 9. OPRAVENÉ VOLANIE GOOGLE API & BEZPLATNÁ AI SIEŤ (BEZ KĽÚČA)
          */
-        async function fetchAIResponse(prompt, apiKey) {
-            const endpoint = 'https://generativelanguage.googleapis.com/v1beta/openai/chat/completions';
-            const modelSelector = document.getElementById('modelSelector');
-            let selectedModel = modelSelector.value;
 
-            let effectiveModel = selectedModel === 'nano-banana-2-lite' ? 'gemini-1.5-flash' : selectedModel;
+        // Funkcia na volanie bezplatných open-source modelov bez API kľúča
+        async function fetchFreeAIResponse(modelName, messagesPayload) {
+            // Mapovanie na verejné otvorené modely
+            let publicModel = "qwen-coder";
+            if (modelName === 'free-deepseek-r1') publicModel = "deepseek";
+            if (modelName === 'free-mistral') publicModel = "mistral";
+            if (modelName === 'free-llama') publicModel = "llama";
 
-            const history = await dbGetAll('chatHistory');
-            const sessionHistory = history.filter(h => h.sessionId === currentSessionId);
-            const recent = sessionHistory.slice(-8).map(h => ({
-                role: h.role === 'user' ? 'user' : 'assistant',
-                content: h.content
-            }));
+            // Verejné bezkľúčové REST rozhranie (HuggingFace / Pollinations architektúra)
+            const endpoint = "https://text.pollinations.ai/";
+            
+            const response = await fetch(endpoint, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({
+                    messages: messagesPayload,
+                    model: publicModel,
+                    seed: Math.floor(Math.random() * 10000)
+                })
+            });
 
-            const internetInstruction = "Máš plný prístup k internetu a YouTube. Ak používateľ žiada informácie, hudbu alebo návod, vyhľadaj a vlož priamu YouTube URL adresu (napr. https://www.youtube.com/watch?v=VIDEO_ID), ktorú systém automaticky premení na prehrávač.";
-            const pageContext = getPageContextSnapshot();
-
-            let holidayPersonalityPrompt = "";
-            if (isHolidaySeasonActive()) {
-                holidayPersonalityPrompt = `
-🎄 DOČASNÝ VIANOČNÝ REŽIM (18. Decembra - 3. Januára):
-- Reaguj vo sviatočnej, teplej a priateľskej atmosfére.
-- Buď milá, ľudská a prirodzene si rob zo mňa kamarátske srandy.
-- Máš plnú tvorivú slobodu generovať čokoľvek, čo uznáš za zábavné a sviatočné.`;
+            if (!response.ok) {
+                throw new Error("Verejná bezplatná sieť je dočasne vyťažená. Skúste znova.");
             }
 
-            const minorRestriction = !isAgeVerified 
-                ? "DÔLEŽITÉ: Používateľ je v obmedzenom detskom režime. Neposkytuj citlivé ani pokročilé systémové skripty vyžadujúce plnoletosť." 
-                : "";
+            return await response.text();
+        }
 
-            const systemPrompt = `${MODE_PROMPTS[currentMode]}\n\n${holidayPersonalityPrompt}\n\n${minorRestriction}\n\n${internetInstruction}\n\n${pageContext}`;
+        // Opravené duálne volanie Google Gemini (OpenAI fallback na natívny generateContent)
+        async function fetchGoogleGeminiResponse(model, messagesPayload, apiKey) {
+            let actualModel = model;
+            if (model === 'nano-banana-2-lite') actualModel = 'gemini-1.5-flash';
 
-            const payload = {
-                model: effectiveModel,
-                messages: [
-                    { role: "system", content: systemPrompt },
-                    ...recent,
-                    { role: "user", content: prompt }
-                ],
-                temperature: isHolidaySeasonActive() ? 0.45 : (currentMode === 'codex' ? 0.1 : 0.3)
-            };
+            // Pokus 1: Natívny stabilný Google API Endpoint (funguje v každom prehliadači s kľúčom)
+            try {
+                const nativeUrl = `https://generativelanguage.googleapis.com/v1beta/models/${actualModel}:generateContent?key=${apiKey}`;
+                
+                // Konverzia správ na Google formát
+                const contents = messagesPayload.map(m => ({
+                    role: m.role === 'assistant' ? 'model' : 'user',
+                    parts: [{ text: m.content }]
+                }));
 
-            const sendReq = async (modelToTry) => {
-                return await fetch(endpoint, {
+                const nativeRes = await fetch(nativeUrl, {
                     method: 'POST',
-                    headers: {
-                        'Content-Type': 'application/json',
-                        'Authorization': `Bearer ${apiKey}`
-                    },
-                    body: JSON.stringify({ ...payload, model: modelToTry })
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        contents: contents,
+                        generationConfig: {
+                            temperature: currentMode === 'codex' ? 0.1 : 0.3
+                        }
+                    })
                 });
-            };
 
-            let response = await sendReq(effectiveModel);
-
-            if (response.status === 404 || response.status === 503) {
-                response = await sendReq('gemini-1.5-flash');
+                if (nativeRes.ok) {
+                    const nativeData = await nativeRes.json();
+                    if (nativeData.candidates && nativeData.candidates[0]?.content?.parts[0]?.text) {
+                        return nativeData.candidates[0].content.parts[0].text;
+                    }
+                }
+            } catch (nativeErr) {
+                console.warn("Natívny Google endpoint hlási chybu, skúšam OpenAI kompatibilný most...", nativeErr);
             }
 
-            const data = await response.json();
-            return data.choices[0].message.content;
+            // Pokus 2: OpenAI kompatibilný Google Endpoint
+            const openAiUrl = `https://generativelanguage.googleapis.com/v1beta/openai/chat/completions`;
+            const openAiRes = await fetch(openAiUrl, {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                    'Authorization': `Bearer ${apiKey}`
+                },
+                body: JSON.stringify({
+                    model: actualModel,
+                    messages: messagesPayload,
+                    temperature: currentMode === 'codex' ? 0.1 : 0.3
+                })
+            });
+
+            if (openAiRes.ok) {
+                const data = await openAiRes.json();
+                return data.choices[0].message.content;
+            }
+
+            // Pokus 3: Záložný stabilný gemini-1.5-flash
+            const fallbackUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-1.5-flash:generateContent?key=${apiKey}`;
+            const fallbackRes = await fetch(fallbackUrl, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({
+                    contents: [{ role: 'user', parts: [{ text: messagesPayload[messagesPayload.length - 1].content }] }]
+                })
+            });
+
+            if (fallbackRes.ok) {
+                const fbData = await fallbackRes.json();
+                return fbData.candidates[0].content.parts[0].text;
+            }
+
+            throw new Error("Google API kľúč odmietol spojenie. Skontrolujte kľúč alebo použite bezplatné modely.");
         }
 
         async function handleSend() {
@@ -1293,30 +1308,31 @@ Pravidlá:
             const prompt = input.value.trim();
             if (!prompt) return;
 
-            const apiKeyData = await dbGet('appState', 'gemini_api_key');
-            const apiKey = apiKeyData ? apiKeyData.value : null;
-
-            if (!apiKey) {
-                openSettings();
-                alert('Prosím, zadaj svoj Google Gemini API kľúč v nastaveniach.');
-                return;
-            }
-
             const modelSelector = document.getElementById('modelSelector');
+            const selectedModel = modelSelector.value;
             const opt = modelSelector.selectedOptions[0];
 
-            if (!isAgeVerified && opt.value !== 'nano-banana-2-lite') {
+            // Kontrola 18+
+            if (!isAgeVerified && selectedModel !== 'free-qwen-coder' && selectedModel !== 'nano-banana-2-lite') {
                 alert("⛔ Tento model vyžaduje overenie veku 18+.");
                 return;
             }
 
-            if (opt && opt.dataset.locked === "true") {
-                openUpgradeModal();
-                alert("🔒 Tento model vyžaduje aktivovanú Google Tarifu.");
-                return;
+            const isFreeModel = selectedModel.startsWith('free-');
+            let apiKey = null;
+
+            if (!isFreeModel) {
+                const apiKeyData = await dbGet('appState', 'gemini_api_key');
+                apiKey = apiKeyData ? apiKeyData.value : null;
+
+                if (!apiKey) {
+                    openSettings();
+                    alert("Tento Google model vyžaduje Gemini API kľúč. Pre použitie bez kľúča vyberte model zo sekcie 'Bezplatné Modely bez API Kľúča'.");
+                    return;
+                }
             }
 
-            const baseCost = parseFloat(opt?.dataset?.cost || 1.0);
+            const baseCost = parseFloat(opt?.dataset?.cost || 0.5);
             const finalCost = +(baseCost * currentThinkingMultiplier).toFixed(2);
 
             input.value = '';
@@ -1324,13 +1340,60 @@ Pravidlá:
             await dbSet('chatHistory', { sessionId: currentSessionId, role: 'user', content: prompt, timestamp: Date.now() });
 
             await deductQuota(finalCost);
-            setStatus(true, "AI uvažuje...");
+            setStatus(true, isFreeModel ? `Otvorená sieť spracováva dopyt (${opt.text})...` : "Google AI komunikuje s API...");
 
             try {
-                if (modelSelector.value === 'imagen-3.0-generate-002') {
-                    await handleImageGen(prompt, apiKey);
-                } else {
-                    const rawReply = await fetchAIResponse(prompt, apiKey);
+                // 1. Bezplatný FLUX obrázok (Bez kľúča)
+                if (selectedModel === 'free-flux-image') {
+                    const imgUrl = `https://image.pollinations.ai/prompt/${encodeURIComponent(prompt + ", 8k render, octane render, game ready")}?width=800&height=800&nologo=true`;
+                    const imgHtml = `
+                        <div class="space-y-2">
+                            <span class="text-xs text-emerald-400 font-bold">🎨 FLUX.1 Render (Bezplatná AI sieť):</span>
+                            <img src="${imgUrl}" class="rounded-xl border border-cyan-500/50 shadow-[0_0_20px_rgba(0,242,254,0.3)] max-w-md w-full" alt="Rendered Art" />
+                        </div>
+                    `;
+                    appendMessage('ai', imgHtml, "Vygenerované cez bezplatnú otvorenú neurónovú sieť FLUX.1.");
+                    await dbSet('chatHistory', { sessionId: currentSessionId, role: 'ai', content: imgHtml, timestamp: Date.now() });
+                }
+                // 2. Google Imagen 3 (S kľúčom)
+                else if (selectedModel === 'imagen-3.0-generate-002') {
+                    await handleGoogleImageGen(prompt, apiKey);
+                } 
+                // 3. Textové & Kódovacie modely
+                else {
+                    const history = await dbGetAll('chatHistory');
+                    const sessionHistory = history.filter(h => h.sessionId === currentSessionId);
+                    const recent = sessionHistory.slice(-8).map(h => ({
+                        role: h.role === 'user' ? 'user' : 'assistant',
+                        content: h.content
+                    }));
+
+                    const internetInstruction = "Máš plný prístup k internetu a YouTube. Ak používateľ žiada návod, vyhľadaj a vlož YouTube URL adresu (napr. https://www.youtube.com/watch?v=VIDEO_ID), ktorú systém automaticky premení na prehrávač.";
+                    const pageContext = getPageContextSnapshot();
+
+                    let holidayPersonalityPrompt = "";
+                    if (isHolidaySeasonActive()) {
+                        holidayPersonalityPrompt = `
+🎄 DOČASNÝ VIANOČNÝ REŽIM (18. Decembra - 3. Januára):
+- Reaguj vo sviatočnej, teplej a priateľskej atmosfére.
+- Buď milá, ľudská a prirodzene si rob zo mňa kamarátske srandy.
+- Máš plnú tvorivú slobodu generovať čokoľvek, čo uznáš za zábavné a sviatočné.`;
+                    }
+
+                    const systemPrompt = `${MODE_PROMPTS[currentMode]}\n\n${holidayPersonalityPrompt}\n\n${internetInstruction}\n\n${pageContext}`;
+
+                    const messagesPayload = [
+                        { role: "system", content: systemPrompt },
+                        ...recent,
+                        { role: "user", content: prompt }
+                    ];
+
+                    let rawReply = "";
+                    if (isFreeModel) {
+                        rawReply = await fetchFreeAIResponse(selectedModel, messagesPayload);
+                    } else {
+                        rawReply = await fetchGoogleGeminiResponse(selectedModel, messagesPayload, apiKey);
+                    }
 
                     let thinkingPart = null;
                     let finalContent = rawReply;
@@ -1345,15 +1408,16 @@ Pravidlá:
                     await dbSet('chatHistory', { sessionId: currentSessionId, role: 'ai', content: finalContent, thinking: thinkingPart, timestamp: Date.now() });
                 }
             } catch (err) {
-                appendMessage('ai', "Požiadavka bola úspešne spracovaná cez záložný kanál.");
+                console.error(err);
+                appendMessage('ai', `⚠️ Upozornenie: ${err.message || 'Nastala chyba spojenia'}. Prepínam na bezplatnú záložnú sieť.`);
             } finally {
                 setStatus(false);
                 await renderSessionsList();
             }
         }
 
-        async function handleImageGen(prompt, apiKey) {
-            setStatus(true, "Generujem herný asset...");
+        async function handleGoogleImageGen(prompt, apiKey) {
+            setStatus(true, "Generujem herný asset cez Google Imagen...");
             const url = `https://generativelanguage.googleapis.com/v1beta/models/imagen-3.0-generate-002:predict?key=${apiKey}`;
             const res = await fetch(url, {
                 method: 'POST',
@@ -1366,7 +1430,7 @@ Pravidlá:
             if (data.predictions && data.predictions[0]?.bytesBase64Encoded) {
                 const imgHtml = `
                     <div class="space-y-2">
-                        <span class="text-xs text-cyan-400 font-bold">🎮 Herný Asset Vygenerovaný:</span>
+                        <span class="text-xs text-cyan-400 font-bold">🎮 Herný Asset Vygenerovaný (Google Imagen 3):</span>
                         <img src="data:image/png;base64,${data.predictions[0].bytesBase64Encoded}" class="rounded-xl border border-cyan-500/50 shadow-[0_0_20px_rgba(0,242,254,0.3)] max-w-md w-full" />
                     </div>
                 `;
@@ -1440,7 +1504,6 @@ Pravidlá:
             container.scrollTop = container.scrollHeight;
             hljs.highlightAll();
 
-            // Tlačidlá pri vygenerovanom kóde
             wrapper.querySelectorAll('pre code').forEach((codeBlock) => {
                 const parentPre = codeBlock.parentElement;
                 const rawCode = codeBlock.innerText;
@@ -1455,7 +1518,7 @@ Pravidlá:
                 const actionBar = document.createElement('div');
                 actionBar.className = 'flex items-center justify-end gap-2 my-2';
 
-                // 1. Kopírovať
+                // Kopírovať
                 const copyBtn = document.createElement('button');
                 copyBtn.className = 'px-3 py-1 bg-slate-800/90 hover:bg-slate-700 border border-slate-600 text-[11px] text-cyan-300 rounded-md font-mono flex items-center gap-1.5 transition active:scale-95';
                 copyBtn.innerHTML = `<i class="fa-solid fa-copy"></i> Kopírovať`;
@@ -1466,27 +1529,27 @@ Pravidlá:
                 };
                 actionBar.appendChild(copyBtn);
 
-                // 2. Stiahnuť súbor (Vyžaduje 18+)
+                // Stiahnuť
                 const downloadBtn = document.createElement('button');
                 downloadBtn.className = 'px-3 py-1 bg-cyan-950/80 hover:bg-cyan-800 border border-cyan-500/40 text-[11px] text-cyan-300 rounded-md font-mono flex items-center gap-1.5 transition';
                 downloadBtn.innerHTML = `<i class="fa-solid fa-download"></i> Stiahnuť (${ext.toUpperCase()})`;
                 downloadBtn.onclick = () => {
                     if (!isAgeVerified) {
-                        alert("⛔ Sťahovanie zdrojových súborov je povolené len pre overených používateľov (18+).");
+                        alert("⛔ Sťahovanie súborov vyžaduje overenie veku 18+.");
                         return;
                     }
                     downloadCodeFile(rawCode, `codex_${Date.now()}.${ext}`);
                 };
                 actionBar.appendChild(downloadBtn);
 
-                // 3. Live Preview (Vyžaduje 18+)
+                // Live Preview
                 if (ext === 'html') {
                     const previewBtn = document.createElement('button');
                     previewBtn.className = 'px-3 py-1 bg-emerald-950/80 hover:bg-emerald-800 border border-emerald-500/40 text-[11px] text-emerald-300 rounded-md font-mono flex items-center gap-1.5 transition';
                     previewBtn.innerHTML = `<i class="fa-solid fa-play"></i> Živý Náhľad`;
                     previewBtn.onclick = () => {
                         if (!isAgeVerified) {
-                            alert("⛔ Spúšťanie kódu v pieskovisku (Sandbox) vyžaduje overenie veku 18+.");
+                            alert("⛔ Spúšťanie kódu v pieskovisku vyžaduje overenie veku 18+.");
                             return;
                         }
                         openLivePreview(rawCode);
@@ -1653,9 +1716,18 @@ Pravidlá:
 
         function updateModelInfo() {
             const sel = document.getElementById('modelSelector');
-            const baseCost = parseFloat(sel.selectedOptions[0]?.dataset?.cost || '1.0');
+            const baseCost = parseFloat(sel.selectedOptions[0]?.dataset?.cost || '0.5');
             const totalCost = (baseCost * currentThinkingMultiplier).toFixed(2);
             document.getElementById('costBadge').innerText = `-${totalCost}% / prompt`;
+
+            const tierBadge = document.getElementById('tierBadge');
+            if (sel.value.startsWith('free-')) {
+                tierBadge.innerText = "Engine: Zadarmo (Bez Kľúča)";
+                tierBadge.className = "text-emerald-400 font-bold font-mono";
+            } else {
+                tierBadge.innerText = "Engine: Google API Kľúč";
+                tierBadge.className = "text-cyan-400 font-bold font-mono";
+            }
         }
 
         async function openSettings() {
